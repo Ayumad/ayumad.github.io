@@ -44,7 +44,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       (() => {
         if (location.hostname !== "ayumad.github.io") return;
         const legacyPath = location.pathname.replace(/\/+$/, "") || "/";
-        const destinationPath = legacyPath === "/" ? "/knowledge" : legacyPath;
+        let destinationPath = "/vault";
+        if (legacyPath === "/about") destinationPath = "/about";
+        else if (legacyPath === "/projects") destinationPath = "/projects";
+        else if (legacyPath === "/blog") destinationPath = "/journal";
         const destination = `https://ayumad.me${destinationPath}${location.search}${location.hash}`;
         location.replace(destination);
       })();
